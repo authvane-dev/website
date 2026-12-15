@@ -1,7 +1,6 @@
 export const SITE_NAME = 'Authvane';
 export const SITE_TITLE = 'Authvane — Headless identity and access management';
 export const SITE_DESCRIPTION = 'Headless, multi-tenant identity and access management you host yourself.';
-export const VERSION_LABEL = 'v0.1.0 — self-hosted beta';
 
 export const LINKS = {
   docs: 'https://docs.authvane.dev',
