@@ -1,0 +1,28 @@
+---
+import { formatDate } from '../../utils/dates';
+import type { BlogPost } from '../../utils/posts';
+
+interface Props {
+  posts: BlogPost[];
+  showDescription?: boolean;
+}
+
+const { posts, showDescription = false } = Astro.props;
+---
+
+<ul class="list-none">
+  {posts.map((post) => (
+    <li class="border-t border-line last:border-b">
+      <a href={`/blog/${post.id}/`} class="group flex flex-wrap gap-x-8 gap-y-1 py-5 text-head hover:no-underline">
+        <time datetime={post.data.pubDate.toISOString()} class="shrink-0 basis-[120px] pt-[3px] font-mono text-[13px] text-muted">
+          {formatDate(post.data.pubDate)}
+        </time>
+        <span class="min-w-0 grow basis-[360px]">
+          <span class="block text-[18px] font-semibold group-hover:underline group-hover:underline-offset-[3px]">{post.data.title}</span>
+          {showDescription && <span class="mt-1 block text-[15px] text-text">{post.data.description}</span>}
+        </span>
+        <span aria-hidden="true" class="text-muted">→</span>
+      </a>
+    </li>
+  ))}
+</ul>

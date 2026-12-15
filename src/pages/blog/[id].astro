@@ -1,0 +1,38 @@
+---
+import { render } from 'astro:content';
+import Section from '../../components/Section.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate } from '../../utils/dates';
+import { getPublishedPosts, type BlogPost } from '../../utils/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({
+    params: { id: post.id },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={post.data.title} description={post.data.description} type="article" publishedTime={post.data.pubDate}>
+  <Section>
+    <div slot="label" class="flex flex-col gap-3">
+      <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+      <a href="/blog/" class="text-muted">← All posts</a>
+    </div>
+    <article>
+      <h1 class="text-[clamp(28px,3vw,40px)] leading-[1.12] font-bold tracking-[-0.03em] text-head">{post.data.title}</h1>
+      <p class="mt-5 text-[18px]">{post.data.description}</p>
+      <div class="prose mt-10 max-w-[680px]">
+        <Content />
+      </div>
+    </article>
+  </Section>
+</BaseLayout>
