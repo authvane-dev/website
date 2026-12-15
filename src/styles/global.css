@@ -1,1 +1,132 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter/opsz.css";
+@import "@fontsource-variable/jetbrains-mono";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --av-bg: #ffffff;
+  --av-line: #e3e8f2;
+  --av-text: #3a4763;
+  --av-muted: #5b6885;
+  --av-head: #050a1a;
+  --av-link: #2563eb;
+  --av-code: #f4f6fb;
+  --av-code-text: #1e2a44;
+  --av-code-key: #1d4ed8;
+  --av-code-accent: #0369a1;
+  color-scheme: light;
+}
+
+:root.dark {
+  --av-bg: #050a1a;
+  --av-line: rgba(147, 197, 253, 0.13);
+  --av-text: #afc2e0;
+  --av-muted: #8193b5;
+  --av-head: #ffffff;
+  --av-link: #60a5fa;
+  --av-code: #0a1226;
+  --av-code-text: #c7d7f2;
+  --av-code-key: #60a5fa;
+  --av-code-accent: #38bdf8;
+  color-scheme: dark;
+}
+
+@theme {
+  --color-cobalt: #2563eb;
+  --color-royal: #1d4ed8;
+  --container-site: 70rem;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+}
+
+@theme inline {
+  --color-bg: var(--av-bg);
+  --color-line: var(--av-line);
+  --color-text: var(--av-text);
+  --color-muted: var(--av-muted);
+  --color-head: var(--av-head);
+  --color-link: var(--av-link);
+  --color-code: var(--av-code);
+  --color-code-text: var(--av-code-text);
+  --color-code-key: var(--av-code-key);
+  --color-code-accent: var(--av-code-accent);
+}
+
+@layer base {
+  html {
+    background-color: var(--av-bg);
+    color: var(--av-text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: var(--av-link);
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cobalt);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .code-panel {
+    margin: 0;
+    overflow-x: auto;
+    border-radius: 0.25rem;
+    background-color: var(--av-code);
+    padding: 1.5rem 1.75rem;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--av-code-text);
+  }
+}
+
+.prose {
+  --tw-prose-body: var(--av-text);
+  --tw-prose-headings: var(--av-head);
+  --tw-prose-lead: var(--av-text);
+  --tw-prose-links: var(--av-link);
+  --tw-prose-bold: var(--av-head);
+  --tw-prose-counters: var(--av-muted);
+  --tw-prose-bullets: var(--av-muted);
+  --tw-prose-hr: var(--av-line);
+  --tw-prose-quotes: var(--av-head);
+  --tw-prose-quote-borders: var(--av-line);
+  --tw-prose-captions: var(--av-muted);
+  --tw-prose-code: var(--av-head);
+  --tw-prose-pre-code: var(--av-code-text);
+  --tw-prose-pre-bg: var(--av-code);
+  --tw-prose-th-borders: var(--av-line);
+  --tw-prose-td-borders: var(--av-line);
+}
+
+.prose :where(code):not(:where(pre *))::before,
+.prose :where(code):not(:where(pre *))::after {
+  content: none;
+}
+
+.prose pre.astro-code {
+  border-radius: 0.25rem;
+  padding: 1.5rem 1.75rem;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.dark .astro-code,
+.dark .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}
