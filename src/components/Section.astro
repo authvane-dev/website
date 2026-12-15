@@ -1,0 +1,17 @@
+---
+interface Props {
+  id?: string;
+  label?: string;
+}
+
+const { id, label } = Astro.props;
+---
+
+<section id={id} class="flex flex-wrap gap-x-16 gap-y-6 border-t border-line py-20">
+  <div class="basis-60 font-mono text-[13px] text-muted">
+    <slot name="label"><p>{label}</p></slot>
+  </div>
+  <div class="min-w-0 grow basis-[560px]">
+    <slot />
+  </div>
+</section>

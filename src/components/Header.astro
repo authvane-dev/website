@@ -1,1 +1,87 @@
-<header></header>
+---
+import { LINKS } from '../consts';
+import ThemeToggle from './ThemeToggle.astro';
+
+const navLinks = [
+  { href: '/#how', label: 'How it works' },
+  { href: '/#features', label: 'Features' },
+  { href: '/#developers', label: 'Developers' },
+  { href: '/#self-host', label: 'Self-host' },
+  { href: '/blog/', label: 'Blog' },
+  { href: LINKS.docs, label: 'Docs' },
+  { href: LINKS.github, label: 'GitHub' },
+];
+---
+
+<header class="mx-auto max-w-site px-6 py-5">
+  <nav aria-label="Main" class="flex flex-wrap items-center gap-x-8 gap-y-3">
+    <a href="/" aria-label="Authvane home" class="mr-auto flex items-center">
+      <img
+        src="/brand/authvane-lockup-on-dark.svg"
+        alt="Authvane"
+        width="108"
+        height="30"
+        class="hidden h-[30px] w-auto dark:block"
+      />
+      <img
+        src="/brand/authvane-lockup-on-light.svg"
+        alt="Authvane"
+        width="108"
+        height="30"
+        class="block h-[30px] w-auto dark:hidden"
+      />
+    </a>
+    <ul class="hidden list-none flex-wrap gap-x-7 gap-y-2 text-[14px] md:flex">
+      {navLinks.map((link) => (
+        <li>
+          <a href={link.href} class="text-muted">{link.label}</a>
+        </li>
+      ))}
+    </ul>
+    <ThemeToggle />
+    <button
+      type="button"
+      data-menu-button
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      class="-my-2.5 h-11 cursor-pointer border-0 bg-transparent px-2 font-mono text-[13px] text-muted md:hidden"
+    >
+      Menu
+    </button>
+  </nav>
+  <ul id="mobile-menu" hidden class="mt-4 list-none md:hidden">
+    {navLinks.map((link) => (
+      <li class="border-t border-line">
+        <a href={link.href} class="block py-3 text-[15px] text-text">{link.label}</a>
+      </li>
+    ))}
+  </ul>
+</header>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-menu-button]');
+  const panel = document.getElementById('mobile-menu');
+
+  if (button && panel) {
+    const setOpen = (open: boolean): void => {
+      button.setAttribute('aria-expanded', String(open));
+      button.textContent = open ? 'Close' : 'Menu';
+      panel.hidden = !open;
+    };
+
+    button.addEventListener('click', () => {
+      setOpen(button.getAttribute('aria-expanded') !== 'true');
+    });
+
+    panel.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        button.focus();
+      }
+    });
+  }
+</script>
