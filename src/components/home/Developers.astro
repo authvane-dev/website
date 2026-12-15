@@ -1,0 +1,64 @@
+---
+import { LINKS } from '../../consts';
+import Section from '../Section.astro';
+
+const connectorHtml = `<span class="text-code-accent">@RestController</span>
+<span class="text-code-accent">@RequestMapping</span>("/invoices")
+<span class="text-code-accent">@PermissionGroup</span>("Invoices")
+<span class="text-code-key">class</span> InvoiceController {
+
+  <span class="text-code-accent">@GetMapping</span>("/{id}")
+  <span class="text-code-accent">@AppPermission</span>(value = "invoice:read", description = "View invoices")
+  Invoice get(@PathVariable UUID id) { … }
+
+  <span class="text-code-accent">@PostMapping</span>
+  <span class="text-code-accent">@AppPermission</span>(value = "invoice:create", description = "Create invoices")
+  Invoice create(@RequestBody NewInvoice in) { … }
+}`;
+
+const details = [
+  {
+    term: 'Maven Central',
+    value: 'dev.authvane:authvane-connector-spring-boot-starter',
+    isCode: true,
+  },
+  {
+    term: 'Configuration',
+    value: 'Base URL, app slug, client ID and client secret',
+    isCode: false,
+  },
+  {
+    term: 'Other stacks',
+    value: "Verify the JWT against the app's JWKS, or use ID tokens and userinfo",
+    isCode: false,
+  },
+];
+---
+
+<Section id="developers" label="03 / Developers">
+  <h2 class="text-[clamp(28px,3vw,40px)] leading-[1.12] font-bold tracking-[-0.03em] text-head">
+    One annotation per endpoint.
+  </h2>
+  <p class="mt-5 max-w-[620px]">
+    The Spring Boot starter verifies tokens, resolves permissions with caching and answers 401 or 403 for you. It
+    refuses to start if a permission check could be skipped.
+  </p>
+  <pre class="code-panel mt-9" set:html={connectorHtml} />
+  <dl class="mt-8 text-[15px]">
+    {details.map((row) => (
+      <div class="flex flex-wrap gap-x-8 gap-y-1 border-t border-line py-3.5 last:border-b">
+        <dt class="grow basis-[180px] text-muted">{row.term}</dt>
+        <dd class="grow-[3] basis-[320px]">
+          {row.isCode ? (
+            <code class="font-mono text-[14px] text-head [overflow-wrap:anywhere]">{row.value}</code>
+          ) : (
+            row.value
+          )}
+        </dd>
+      </div>
+    ))}
+  </dl>
+  <p class="mt-6 text-[15px]">
+    <a href={LINKS.connector}>Connector on GitHub →</a>
+  </p>
+</Section>

@@ -1,7 +1,22 @@
 ---
+import ClosingCta from '../components/home/ClosingCta.astro';
+import Developers from '../components/home/Developers.astro';
+import Features from '../components/home/Features.astro';
+import Hero from '../components/home/Hero.astro';
+import HowItWorks from '../components/home/HowItWorks.astro';
+import LatestPosts from '../components/home/LatestPosts.astro';
+import SelfHost from '../components/home/SelfHost.astro';
+import Trust from '../components/home/Trust.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout>
-  <h1 class="py-28 text-[40px] font-bold text-head">Authvane</h1>
+  <Hero />
+  <HowItWorks />
+  <Features />
+  <Developers />
+  <SelfHost />
+  <Trust />
+  <LatestPosts />
+  <ClosingCta />
 </BaseLayout>

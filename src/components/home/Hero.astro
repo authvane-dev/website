@@ -1,0 +1,44 @@
+---
+import { LINKS, VERSION_LABEL } from '../../consts';
+
+const tokenHtml = `{
+  <span class="text-code-key">"iss"</span>: "https://auth.acme.dev/acme-crm",
+  <span class="text-code-key">"sub"</span>: "0193f6e2-7c1a-7b3e-9d41-…",
+  <span class="text-code-key">"aud"</span>: "crm-web",
+  <span class="text-code-key">"client_id"</span>: "crm-web",
+  <span class="text-code-key">"app_id"</span>: "0193f6d0-41b2-7c5e-…",
+  <span class="text-code-accent">"tenant_id"</span>: "0193f6d4-9a07-7f21-…",
+  <span class="text-code-key">"roles"</span>: ["Billing admin"],
+  <span class="text-code-key">"role_ids"</span>: ["0193f6d8-2e5c-7a90-…"],
+  <span class="text-code-key">"exp"</span>: 1797375516
+}`;
+---
+
+<section class="pt-28 pb-24">
+  <p class="font-mono text-[13px] text-muted">{VERSION_LABEL}</p>
+  <h1 class="mt-6 max-w-[900px] text-[clamp(40px,6vw,76px)] leading-[1.02] font-bold tracking-[-0.04em] text-head">
+    Your sign-in screens.<br />Our identity engine.
+  </h1>
+  <div class="mt-10 flex flex-wrap items-end gap-x-16 gap-y-8">
+    <p class="max-w-[560px] grow basis-[420px] text-[18px]">
+      Authvane is an open-source, multi-tenant IAM server. You design every sign-in, sign-up and password screen in your
+      own app. Authvane issues the tokens, keeps your tenants apart and enforces permissions inside your services.
+    </p>
+    <div class="flex flex-wrap items-center gap-x-7 gap-y-3">
+      <a href={LINKS.quickstart} class="rounded bg-cobalt px-5 py-3 text-[15px] font-semibold text-white hover:bg-royal hover:no-underline">
+        Read the quickstart
+      </a>
+      <a href={LINKS.github} class="text-[15px] font-medium text-head">View on GitHub →</a>
+    </div>
+  </div>
+  <div class="mt-22 flex flex-wrap gap-x-16 gap-y-6 border-t border-line pt-8">
+    <div class="basis-60">
+      <p class="font-mono text-[13px] text-muted">access_token, decoded</p>
+      <p class="mt-3 text-[15px]">
+        RS256, <code class="font-mono text-[14px]">typ: at+jwt</code>. The tenant comes from the signed token, never from a
+        header.
+      </p>
+    </div>
+    <pre class="code-panel min-w-0 grow basis-[480px]" set:html={tokenHtml} />
+  </div>
+</section>

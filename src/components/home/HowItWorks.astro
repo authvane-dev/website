@@ -1,0 +1,44 @@
+---
+import Section from '../Section.astro';
+
+const treeHtml = `Platform
+├── App  acme-crm        <span class="text-muted">issuer + RS256 key pair</span>
+│   ├── Tenant  northwind   <span class="text-muted">managers, users, roles</span>
+│   └── Tenant  globex      <span class="text-muted">isolated from northwind</span>
+└── App  acme-shop       <span class="text-muted">issuer + RS256 key pair</span>
+    └── Tenant  default     <span class="text-muted">self-registration on</span>`;
+
+const steps = [
+  {
+    num: '01',
+    title: 'Your UI calls the API',
+    body: 'Sign-in, sign-up, MFA and refresh all go through one token endpoint. No hosted login page; even Google sign-in returns to your UI with Authvane tokens.',
+  },
+  {
+    num: '02',
+    title: 'Authvane signs a scoped token',
+    body: 'Every app has its own issuer and signing key. A session in one app or tenant never counts in another.',
+  },
+  {
+    num: '03',
+    title: 'Your services check permissions',
+    body: "Tokens are verified offline against the app's JWKS. Services check permissions, not roles, and see changes within 60 seconds.",
+  },
+];
+---
+
+<Section id="how" label="01 / How it works">
+  <h2 class="max-w-[640px] text-[clamp(28px,3vw,40px)] leading-[1.12] font-bold tracking-[-0.03em] text-head">
+    One server for every app you ship, and every customer inside it.
+  </h2>
+  <pre class="mt-10 overflow-x-auto font-mono text-[14px] leading-[1.9] text-code-text" set:html={treeHtml} />
+  <div class="mt-12 grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-8">
+    {steps.map((step) => (
+      <div class="border-t border-line pt-5">
+        <p class="font-mono text-[13px] text-muted">{step.num}</p>
+        <h3 class="mt-2 text-[17px] font-semibold text-head">{step.title}</h3>
+        <p class="mt-1.5 text-[15px]">{step.body}</p>
+      </div>
+    ))}
+  </div>
+</Section>

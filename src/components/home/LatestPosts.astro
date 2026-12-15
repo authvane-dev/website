@@ -1,0 +1,14 @@
+---
+import PostList from '../blog/PostList.astro';
+import Section from '../Section.astro';
+import { getPublishedPosts } from '../../utils/posts';
+
+const posts = (await getPublishedPosts()).slice(0, 3);
+---
+
+{posts.length > 0 && (
+  <Section id="blog" label="06 / Blog">
+    <PostList posts={posts} />
+    <p class="mt-6 text-[15px]"><a href="/blog/">All posts →</a></p>
+  </Section>
+)}

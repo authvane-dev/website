@@ -1,0 +1,56 @@
+---
+import Section from '../Section.astro';
+
+const features = [
+  {
+    name: 'Headless sign-in',
+    description: "Email and password sign-up with verification, password reset and invitations. Your UI, Authvane's API.",
+  },
+  {
+    name: 'Multi-factor authentication',
+    description: 'Authenticator apps and recovery codes, set per app to off, optional or required.',
+  },
+  {
+    name: 'Google and OIDC sign-in',
+    description: 'Authvane completes the federated flow and hands your UI its own tokens, so your services see one token format.',
+  },
+  {
+    name: 'ID tokens and userinfo',
+    description: 'A discovery document per app, ID tokens and a userinfo endpoint for the openid, email and profile scopes.',
+  },
+  {
+    name: 'Isolated tenants',
+    description: 'Each B2B customer gets its own managers, users and roles. Tenant managers only ever see their own tenant.',
+  },
+  {
+    name: 'Permissions from your code',
+    description: 'Annotated endpoints sync at startup, safely across replicas. Removed permissions are marked deprecated, not deleted.',
+  },
+  {
+    name: 'Role templates',
+    description: 'Define roles once per app. Every new tenant starts with its own copy.',
+  },
+  {
+    name: 'A key pair per app',
+    description: 'Dedicated RS256 keys with rotation, published as JWKS. Tokens from one app are invalid in every other.',
+  },
+  {
+    name: 'Management console',
+    description: 'App managers run apps, clients and audit events; tenant managers run their own users. Responsive down to phones.',
+  },
+];
+---
+
+<Section id="features" label="02 / Features">
+  <h2 class="max-w-[640px] text-[clamp(28px,3vw,40px)] leading-[1.12] font-bold tracking-[-0.03em] text-head">
+    The parts of auth you shouldn't be writing again.
+  </h2>
+  <dl class="mt-10">
+    {features.map((item) => (
+      <div class="flex flex-wrap gap-x-8 gap-y-1 border-t border-line py-[18px] last:border-b">
+        <dt class="grow basis-[220px] font-semibold text-head">{item.name}</dt>
+        <dd class="grow-[2] basis-[320px] text-[15px]">{item.description}</dd>
+      </div>
+    ))}
+  </dl>
+</Section>

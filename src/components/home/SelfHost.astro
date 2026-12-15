@@ -1,0 +1,37 @@
+---
+import Section from '../Section.astro';
+
+const installHtml = `<span class="text-muted">$</span> git clone https://github.com/authvane-dev/authvane.git
+<span class="text-muted">$</span> cd authvane/docker &amp;&amp; cp .env.prod.example .env.prod
+<span class="text-muted">$</span> docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env.prod up -d`;
+
+const columns = [
+  {
+    title: 'Published images',
+    body: 'Backend and console on GHCR for linux/amd64 and linux/arm64. No build step.',
+  },
+  {
+    title: "PostgreSQL, and that's it",
+    body: 'SMTP is optional while you evaluate; without it, email links go to the backend log.',
+  },
+  {
+    title: 'Ready to operate',
+    body: 'Health checks, Prometheus metrics and structured logs. Stateless behind your own proxy.',
+  },
+];
+---
+
+<Section id="self-host" label="04 / Self-host">
+  <h2 class="max-w-[640px] text-[clamp(28px,3vw,40px)] leading-[1.12] font-bold tracking-[-0.03em] text-head">
+    Your infrastructure, your data, running in minutes.
+  </h2>
+  <pre class="code-panel mt-9 leading-[1.85]" set:html={installHtml} />
+  <div class="mt-10 grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-8">
+    {columns.map((col) => (
+      <div class="border-t border-line pt-5">
+        <h3 class="text-[17px] font-semibold text-head">{col.title}</h3>
+        <p class="mt-1.5 text-[15px]">{col.body}</p>
+      </div>
+    ))}
+  </div>
+</Section>
