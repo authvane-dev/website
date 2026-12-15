@@ -1,43 +1,54 @@
-# Astro Starter Kit: Minimal
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/brand/authvane-lockup-on-dark.svg">
+    <img src="public/brand/authvane-lockup-on-light.svg" alt="Authvane" height="72">
+  </picture>
+</p>
 
-```sh
-npm create astro@latest -- --template minimal
+<h3 align="center">The marketing site for Authvane, published at <a href="https://www.authvane.dev">www.authvane.dev</a>.</h3>
+
+This repository holds the source of the Authvane marketing site and blog. The product itself lives in [`authvane-dev/authvane`](https://github.com/authvane-dev/authvane), and the documentation is published at [docs.authvane.dev](https://docs.authvane.dev).
+
+The site is built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com), and served as static assets by Cloudflare Workers.
+
+## Local development
+
+You need Node.js 22.
+
+```bash
+npm ci
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+The site runs at http://localhost:4321.
 
-## 🚀 Project Structure
+## Commands
 
-Inside of your Astro project, you'll see the following folders and files:
+1. `npm run dev`: start the development server.
+2. `npm run check`: check types and templates.
+3. `npm run build`: build the site into `dist/`.
+4. `npm run preview`: build the site and serve it with Wrangler, including `_headers` and the 404 page.
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+## Writing a blog post
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+1. Add a Markdown or MDX file to `src/content/blog/`. The file name becomes the address: `my-post.md` is published at `/blog/my-post/`.
+2. Start the file with this front matter:
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+   ```yaml
+   ---
+   title: "Post title"
+   description: "One sentence that describes the post."
+   pubDate: 2026-12-15
+   draft: true
+   ---
+   ```
 
-Any static assets, like images, can be placed in the `public/` directory.
+3. Remove `draft: true`, or set it to `false`, when the post is ready. Draft posts are left out of the site, the RSS feed and the sitemap.
 
-## 🧞 Commands
+## Deployment
 
-All commands are run from the root of the project, from a terminal:
+Every push to `main` is checked, built and deployed to Cloudflare Workers by `.github/workflows/deploy.yml`. Pull requests are checked and built but not deployed. The workflow needs two repository secrets: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## License
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+The source code of this site is licensed under the [MIT License](LICENSE). The Authvane name, logo and brand assets under `public/brand/`, `public/og/` and `public/favicon*`, and the blog posts under `src/content/blog/`, are not covered by this license.
