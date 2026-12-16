@@ -48,7 +48,10 @@ Code, comments, commit messages, documentation and all site copy are written in 
 
 ## Working rules for agents
 
-1. Do not run `git commit`, `git push`, `git tag`, `git stash`, `git reset` or `git checkout`. Leave changes in the working tree for a human to review and commit.
-2. Do not run `wrangler login` or `wrangler deploy`. The site is deployed only by the workflow.
-3. Ask before adding a dependency or editing the workflow.
-4. Before finishing, run `npm run check` and `npm run build`.
+1. Before starting, update `development` and create a work branch from it: `git switch development`, `git pull`, then `git switch -c <type>/<short-description>`, where `<type>` is `feat`, `fix`, `docs`, `refactor`, `test` or `chore`.
+2. Commit only on that work branch, with Conventional Commits messages (`feat: ...`, `fix: ...`, `docs: ...`).
+3. Push only that work branch, then open a pull request from it into `development`. Never push to `main` or `development`, and never merge a pull request yourself; a human reviews and merges it.
+4. Never run `git tag`, force-push, `git reset --hard`, or otherwise rewrite the history of a pushed branch.
+5. Do not run `wrangler login` or `wrangler deploy`. The site is deployed only by the workflow.
+6. Ask before adding a dependency or editing the workflow.
+7. Before finishing, run `npm run check` and `npm run build`.
