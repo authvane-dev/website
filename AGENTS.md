@@ -40,6 +40,12 @@ The marketing site and blog for Authvane, a headless, multi-tenant identity and 
 
 Code, comments, commit messages, documentation and all site copy are written in English.
 
+## Branching
+
+1. Never push directly to `main`, under any circumstances.
+2. Do all development on a branch created from `development`.
+3. When the work is done, open a pull request (merge request) from that branch into `development`.
+
 ## Working rules for agents
 
 1. Do not run `git commit`, `git push`, `git tag`, `git stash`, `git reset` or `git checkout`. Leave changes in the working tree for a human to review and commit.
